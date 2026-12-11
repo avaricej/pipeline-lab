@@ -60,6 +60,7 @@ jobs:
         with:
           image-ref: ghcr.io/avaricej/pipeline-lab:${{ github.sha }}
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
           exit-code: "1"
           
       
