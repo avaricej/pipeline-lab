@@ -101,7 +101,7 @@ jobs:
           docker pull "$IMAGE"
           docker run -d -p 8000:8000 "$IMAGE"
       - name: Check health
-        run: curl --fail --show-error --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8000/health
+        run: curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 1 --max-time 3 http://localhost:8000/health
       - name: Check app version
         env:
           EXPECTED_VERSION: ${{ needs.docker.outputs.app_version }}
