@@ -12,12 +12,6 @@ def index():
     return jsonify(service="demo-app", version=APP_VERSION)
 
 
-# @app.get("/health")
-# def health():
-#     return jsonify(status="ok")
-
 @app.get("/health")
 def health():
-    if os.environ.get("SMOKE_FAIL") == "1":
-        return jsonify(status="error"), 500
     return jsonify(status="ok")
